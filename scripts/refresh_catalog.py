@@ -66,6 +66,9 @@ def faq(lines):
     return None
 
 
+ERRATUM = re.compile(r"errat(?:um|a)\b", re.I)
+
+
 def ea_id(title):
     m = re.search(r"\b(EA-[A-Z0-9]+(?:-[A-Z0-9]+)*-\d{2})\b", title)
     return m.group(1) if m else None
@@ -83,6 +86,11 @@ def main():
     for n in [int(x) for x in a.add.split(",") if x.strip()]:
         if n not in have:
             cat["packets"].append({"deposit": n}); have.add(n)
+    # ERRATA (2026-12-15, operator 10:52: "anything labelled erratum gets included. and yes to the main catalogue in their own section"):
+    # membership of the errata section is derived, not curated: every deposit whose title is labelled erratum or errata.
+    for n, r in sorted(reg.items()):
+        if ERRATUM.search(r.get("title") or "") and n not in have:
+            cat["packets"].append({"deposit": n}); have.add(n)
     drop_ins = {p.stem: p.name for p in list(ROOT.glob("EA-*.md")) + list((ROOT / "public").glob("EA-*.md"))}
     for p in cat["packets"]:
         r = reg[p["deposit"]]
@@ -95,12 +103,14 @@ def main():
         tp = text_path(archive, r)
         lines = tp.read_text(encoding="utf-8").split("\n") if tp.exists() else []
         p["tooth"] = tooth(lines); p["faq"] = faq(lines)
+        if ERRATUM.search(p["title"]): p["section"] = "errata"
+        else: p.pop("section", None)
         p["text"] = f"https://www.alexanarch.org/data/texts/{tp.name}" if tp.exists() else None
     cat["count"] = len(cat["packets"])
     cat["updated"] = max(p["date"] for p in cat["packets"] if p["date"])
     cat["generated"] = datetime.datetime.now(datetime.timezone.utc).isoformat()[:19] + "Z"
     cat["_derivation"] = ("Membership curated in this file; every other field derived from the Crimson Hexagonal "
-                          "Archive registry and texts by scripts/refresh_catalog.py. count = entries; updated = latest deposit date.")
+                          "Archive registry and texts by scripts/refresh_catalog.py. The errata section is the exception: its membership is derived, every deposit labelled erratum or errata (section: errata). count = entries; updated = latest deposit date.")
     CAT.write_text(json.dumps(cat, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     t = sum(1 for p in cat["packets"] if p["tooth"]); f = sum(1 for p in cat["packets"] if p["faq"])
     print(f"catalog: {cat['count']} entries · updated {cat['updated']} · tooth {t} · faq {f}")

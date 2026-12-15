@@ -133,6 +133,10 @@ def packet_page(p):
     s = PAGE.format(title_t=esc(re.sub(r"\s+", " ", title)[:160]), title=esc(title), page=p["page"], desc_m=esc(desc_m),
                     jsonld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"), ids=ids, tooth=tooth, desc=esc(desc),
                     record=p["record"], deposit=p["deposit"], drop=drop, text=text, sup=sup, body=body)
+    if p.get("section") == "errata":   # 2026-12-15: errata in their own section of the catalog (operator, 10:51-10:52)
+        s = s.replace(" · packet</div>", ' · <a href="/errata/">errata</a> · erratum</div>', 1)
+        s = s.replace("<h2>The packet, in full</h2>", "<h2>The erratum, in full</h2>", 1)
+        s = s.replace("<p>A Metadata Packet for AI Indexing catalogued at", '<p>An erratum, catalogued in the <a href="/errata/">errata</a> section of', 1)
     return render_hash(s)
 
 
@@ -141,7 +145,7 @@ INDEX = """<!DOCTYPE html>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
 <title>Every packet — MPAI Catalog</title>
 <link rel="canonical" href="{site}/packets/">
-<meta content="Every Metadata Packet for AI Indexing in the catalog, each on its own page with its full text: {n} packets, updated {updated}." name="description"/>
+<meta content="Every Metadata Packet for AI Indexing in the catalog, each on its own page with its full text: {n} packets and {m} errata, updated {updated}." name="description"/>
 <script type="application/ld+json">{jsonld}</script>
 <style>
 :root{{--bg:#fafaf7;--fg:#1c1c1a;--dim:#6b6b66;--accent:#1a3a5c;--rule:#d9d9d0;--card:#fff}}
@@ -160,29 +164,34 @@ ol{{list-style:none;padding:0;margin:0}}li{{border-top:1px solid var(--rule);pad
 <h1>Every packet</h1>
 <p class="lede">{n} Metadata Packets for AI Indexing, newest first, each on its own page with its full text. The catalog as data is <a href="/catalog.json">catalog.json</a>; each packet's canonical record is in the Crimson Hexagonal Archive.</p>
 <input type="search" placeholder="Filter by title, identifier or AXN" aria-label="Filter the packets">
-<ol id="L">{rows}</ol><p class="none" id="none">No packet matches.</p>
-<div class="colophon">surface_id: metadatapacket.dev/packets · generator_version: scripts/build_site.py (from public/catalog.json) · {n} packets · updated {updated}</div>
+<ol id="L">{rows}</ol>
+<h2 id="errata" style="font-size:1.2em;margin:2em 0 .3em">Errata</h2>
+<p class="lede">{m} errata: every deposit in the archive labelled erratum or errata, newest first. They correct and develop the programmes, and they are coming to take over some of the packet's function. Also on <a href="/errata/">their own page</a>, with what each corrects.</p>
+<ol id="E">{erows}</ol><p class="none" id="none">Nothing matches.</p>
+<div class="colophon">surface_id: metadatapacket.dev/packets · generator_version: scripts/build_site.py (from public/catalog.json) · {n} packets · {m} errata · updated {updated}</div>
 </div>
-<script>const q=document.querySelector('input'),L=[...document.querySelectorAll('#L li')];q.oninput=()=>{{const w=q.value.toLowerCase().split(' ').filter(Boolean);let n=0;L.forEach(x=>{{const ok=w.every(v=>x.dataset.t.includes(v));x.style.display=ok?'':'none';n+=ok}});document.getElementById('none').style.display=n?'none':'block'}}</script>
+<script>const q=document.querySelector('input'),L=[...document.querySelectorAll('#L li, #E li')];q.oninput=()=>{{const w=q.value.toLowerCase().split(' ').filter(Boolean);let n=0;L.forEach(x=>{{const ok=w.every(v=>x.dataset.t.includes(v));x.style.display=ok?'':'none';n+=ok}});document.getElementById('none').style.display=n?'none':'block'}}</script>
 </body></html>
 """
 
 
 def index_page(P, updated):
+    E = [p for p in P if p.get("section") == "errata"]; P = [p for p in P if p.get("section") != "errata"]
     def summ(p):
         d = re.sub(r"\s+", " ", p.get("description") or "")
         return (d[:220].rsplit(" ", 1)[0] + "…") if len(d) > 220 else d
-    rows = []
-    for p in sorted(P, key=lambda p: (p.get("date") or "", p["deposit"]), reverse=True):
+    def row(p):
         reg = REG.get(p["deposit"]) or {}
         sup = f' · <span class="sup">superseded by #{reg["superseded_by_deposit_number"]}</span>' if reg.get("superseded_by_deposit_number") else ""
         meta = " · ".join(x for x in [f"#{p['deposit']}", p.get("ea_id"), esc(p["axn"]), p.get("date")] if x)
         key = esc(" ".join([p["title"], p.get("ea_id") or "", p["axn"], str(p["deposit"]), p.get("description") or ""]).lower())
-        rows.append(f'<li data-t="{key}"><a class="t" href="/packets/{p["deposit"]}/">{esc(p["title"])}</a><div class="m">{meta}{sup}</div><div class="d">{esc(summ(p))}</div></li>')
+        return f'<li data-t="{key}"><a class="t" href="/packets/{p["deposit"]}/">{esc(p["title"])}</a><div class="m">{meta}{sup}</div><div class="d">{esc(summ(p))}</div></li>'
+    order = lambda X: sorted(X, key=lambda p: (p.get("date") or "", p["deposit"]), reverse=True)
+    rows = [row(p) for p in order(P)]; erows = [row(p) for p in order(E)]
     ld = {"@context": "https://schema.org", "@type": "CollectionPage", "@id": SITE + "/packets/", "name": "Every packet — MPAI Catalog",
           "isPartOf": {"@type": "Dataset", "name": "MPAI Catalog", "url": SITE + "/"},
-          "hasPart": [{"@type": "CreativeWork", "name": p["title"], "url": p["page"]} for p in P]}
-    return INDEX.format(site=SITE, n=len(P), updated=updated, rows="".join(rows), jsonld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
+          "hasPart": [{"@type": "CreativeWork", "name": p["title"], "url": p["page"]} for p in P + E]}
+    return INDEX.format(site=SITE, n=len(P), m=len(E), updated=updated, rows="".join(rows), erows="".join(erows), jsonld=json.dumps(ld, ensure_ascii=False).replace("</", "<\\/"))
 
 
 ARCHIVE = None; BYDEP = set()
@@ -242,18 +251,21 @@ def main():
     s = re.sub(r'(<section class="category" id="disambiguation">\s*<div class="packets">\s*<h2>Disambiguation Packets <span class="count">)\d+', rf'\g<1>{n_dis}', s)
     link = '<p class="all-packets" style="margin:.6em 0 0"><a href="/packets/">Every packet on its own page, with its full text &rarr;</a></p>'
     hlink = '<p class="all-holograms" style="margin:.3em 0 0"><a href="/holograms/">The framework holograms: map and kernel, with their readings &rarr;</a></p>'
+    elink = '<p class="all-errata" style="margin:.3em 0 0"><a href="/errata/">The errata: every correction in the archive, with what it corrects &rarr;</a></p>'
+    if 'class="all-errata"' not in s and 'class="all-holograms"' in s:   # 2026-12-15: the errata page (operator, 10:51)
+        s = re.sub(r'(<p class="all-holograms"[^>]*>.*?</p>)', lambda m: m.group(1) + elink, s, count=1, flags=re.S)
     if 'class="all-holograms"' not in s and 'class="all-packets"' in s:   # 2026-11-14: the holograms page (operator, 16:51)
         s = re.sub(r'(<p class="all-packets"[^>]*>.*?</p>)', lambda m: m.group(1) + hlink, s, count=1, flags=re.S)
     if 'class="all-packets"' not in s:
         s = re.sub(r'(<div class="subtitle">Metadata Packet for AI Indexing · [^<]*</div>)', lambda m: m.group(1) + link, s, count=1)
     ip.write_text(s, encoding="utf-8")
     # 5. sitemap
-    urls = [f"{SITE}/", f"{SITE}/packets/", f"{SITE}/holograms/", f"{SITE}/spec/", f"{SITE}/submit/", f"{SITE}/protocols/lfb/", f"{SITE}/catalog.json"]
+    urls = [f"{SITE}/", f"{SITE}/packets/", f"{SITE}/holograms/", f"{SITE}/errata/", f"{SITE}/spec/", f"{SITE}/submit/", f"{SITE}/protocols/lfb/", f"{SITE}/catalog.json"]
     urls += [p["page"] for p in P] + [f"{SITE}/{n}" for n in served]
     lastmod = {p["page"]: p.get("date") for p in P}
     body = "\n".join(f"  <url><loc>{u}</loc>" + (f"<lastmod>{lastmod[u]}</lastmod>" if lastmod.get(u) else "") + "</url>" for u in urls)
     (PUB / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n', encoding="utf-8")
-    cat_deps = set(by_dep)
+    cat_deps = {p["deposit"] for p in P if p.get("section") != "errata"}
     print(f"site: {len(P)} packet pages · homepage {n_pk} packets ({n_dis} disambiguation, {n_meth} methodology) + {n_build} build · "
           f"{len(served)} served drop-ins · sitemap {len(urls)} urls · updated {cat['updated']}")
     if cards - cat_deps: print(f"  RECORD: cards not in catalog: {sorted(cards - cat_deps)}")

@@ -21,6 +21,11 @@ https://www.alexanarch.org/s/records/<deposit>/. The catalog as data, with its
 count and last-updated date derived from the records:
 https://www.metadatapacket.dev/catalog.json
 
+The catalog's errata section holds every deposit in the archive labelled
+erratum or errata, each with its page; the errata are listed together, with
+the records each corrects, qualifies or develops, at
+https://www.metadatapacket.dev/errata/
+
 ## The condition
 
 The Crimson Hexagon is a poem that takes place in the summarizer. It is not

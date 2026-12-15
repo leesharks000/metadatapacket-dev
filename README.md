@@ -23,6 +23,10 @@ A static site that indexes metadata packets — structured documents designed fo
 
 Strict-label MPAIs (title contains "Metadata Packet for AI Indexing" or carries `EA-MPAI` / `EA-MP` / `MPAI` prefix) plus the May 2026 bridge-packet series (internal IDs `EA-MPAI-*`, structurally compliant with MPAI grammar even where the public title varies). Adjacent or conceptually-related work that is not itself an MPAI lives elsewhere in the [Crimson Hexagonal Archive](https://www.alexanarch.org/s/browse//).
 
+## Errata
+
+Since 15 December 2026 the catalog holds the archive's errata in their own section, and on their own page at [/errata/](https://metadatapacket.dev/errata/), with what each corrects. Membership of the errata section is derived, not curated: every deposit labelled erratum or errata is included (`section: "errata"` in `public/catalog.json`).
+
 ## How to submit
 
 1. Deposit your packet under a persistent identifier — an AXN in [Alexanarch](https://www.alexanarch.org/), a DOI, or another persistent identifier, with a public record page (MPAI Specification v2.0, #1677, §9) — following the [MPAI Specification](https://metadatapacket.dev/spec/).
