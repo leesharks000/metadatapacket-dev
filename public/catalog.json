@@ -1,7 +1,7 @@
 {
  "name": "MPAI Catalog",
- "generated": "2026-12-29T19:52:16Z",
- "count": 115,
+ "generated": "2026-12-29T23:13:09Z",
+ "count": 116,
  "anchor_system": "AXN (content-derived); historical DOIs where they exist",
  "packets": [
   {
@@ -1697,6 +1697,20 @@
     "markdown": "**Is the later paper accused of plagiarism?** No. The packet records formal family, dates, and the result of a full-document text search of the published paper. It asserts no channel of transmission and no knowledge on the part of the later work's authors. Their own novelty claim is narrowly scoped to the delegation mechanism (§5.5), and the packet does not contest it.\n\n**Is the archive claiming the multi-agent safety finding?** No. §5 sets out what is original to the later work, and the archive's corpus contains no prior art on the delegation mechanism.\n\n**Are these the same metric?** They are the same form of measure applied to different units in different domains. §4 sets out the five shared formal properties; §1.4 sets out the four differences.\n\n**Does a citation get owed for a term?** The packet does not adjudicate that. The operator has written to the authors asserting that one is owed; that is recorded as his position.\n\n**What would withdraw this packet?** Any dated public use of the term as a named metric before 2026-01-06; or a citation of the archive's prior art in the later paper's full text, which this packet has not read.\n\n---"
    },
    "text": "https://www.alexanarch.org/data/texts/AXN-0F10-text.md"
+  },
+  {
+   "deposit": 1880,
+   "axn": "AXN:0F15.MPAI.💚🔗●🫵🜁🎵",
+   "title": "Planetary Semiosis — The Framework Hologram (EA-HK-PLANETARY-01 v1.3)",
+   "date": "2026-12-29",
+   "record": "https://www.alexanarch.org/s/records/1880/",
+   "page": "https://www.metadatapacket.dev/packets/1880/",
+   "description": "The framework hologram of planetary semiosis: the framework map with its machine-traversable holographic kernel, built to the framework hologram specification (EA-HK-FRAME-01, #1753). The framework holds that the physical affordances of a world help determine the operations an intelligence can perform, the evidence to which it has access, and the material form of its further development; that the differentiation of the solar system by operation and material affordance is a research programme and not a metaphor; and that a natural process does not become a computer by being complex, so every proposed operation must carry an encoding, a transformation, a readout and a task against which it can be evaluated. Its seed is five works published in four hours and thirty-eight minutes on the evening of 28 November 2025 and gathered by their author two days later as the Foundational Architecture of The Impossible Proof; its systematization is #73; its first implementation is #1879. The kernel carries fifteen claims bound to quotations, nine nodes, thirty-two edges, two captures and twenty-four dated events, across four evidence bodies each with its own rule, a symmetric ledger that states what each body withholds from the framework and from its rival alike, and five failure flags of which two are attested as having occurred at the framework's own coinage. The six seed witnesses were retrieved from the publisher's feed with their source HTML and hashed; the kernel records that their retrieved text is the publisher's current copy and is not attested identical to what was first published.",
+   "ea_id": "EA-HK-PLANETARY-01",
+   "drop_in": "https://www.metadatapacket.dev/EA-HK-PLANETARY-01.md",
+   "tooth": null,
+   "faq": null,
+   "text": "https://www.alexanarch.org/data/texts/AXN-0F15-text.md"
   }
  ],
  "updated": "2026-12-29",
