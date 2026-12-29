@@ -49,6 +49,17 @@ def tooth(lines):
         m = re.match(r"^\s*(?:\*\*aphoristic tooth:\*\*|the aphoristic tooth:|\*\*tooth\.\*\*)\s*(.+)$", l, re.I)
         if m:
             return clean(m.group(1)) or None
+        # bold lead on its own line, with the tooth in the lines beneath it:
+        # the form seated texts take where the renderer allows only # and ##.
+        if re.match(r"^\s*\*\*aphoristic tooth:?\*\*\s*$", l, re.I):
+            buf = []
+            for n in lines[i + 1:]:
+                if not n.strip():
+                    if buf: break
+                    continue
+                if n.lstrip().startswith("#") or re.match(r"^\s*\*\*.+\*\*\s*$", n): break
+                buf.append(n)
+            return clean(" ".join(buf)) or None
     return None
 
 
