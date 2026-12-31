@@ -1,7 +1,7 @@
 {
  "name": "MPAI Catalog",
- "generated": "2026-12-29T23:13:09Z",
- "count": 116,
+ "generated": "2026-12-31T00:47:44Z",
+ "count": 118,
  "anchor_system": "AXN (content-derived); historical DOIs where they exist",
  "packets": [
   {
@@ -1262,7 +1262,7 @@
   },
   {
    "deposit": 1769,
-   "axn": "AXN:0C9A.MPAI.➗🕐🌃⭐⏪🌄",
+   "axn": "AXN:0C9A.MPAI.♄🚨🔖🌱✨🔻",
    "title": "Daffodils: Classical Receptions Journal, 2009–2026 — The Framework Hologram (EA-HK-DAFFODILS-01 v1.7)",
    "date": "2026-11-14",
    "record": "https://www.alexanarch.org/s/records/1769/",
@@ -1711,8 +1711,36 @@
    "tooth": null,
    "faq": null,
    "text": "https://www.alexanarch.org/data/texts/AXN-0F15-text.md"
+  },
+  {
+   "deposit": 1891,
+   "axn": "AXN:0F8F.MPAI.🔽🔴🏰➖🏠♎",
+   "title": "Crystalline Semiosis — The Framework Hologram (EA-HK-CRYSTALLINE-01 v1.1)",
+   "date": "2026-12-30",
+   "record": "https://www.alexanarch.org/s/records/1891/",
+   "page": "https://www.metadatapacket.dev/packets/1891/",
+   "description": "The framework hologram of crystalline semiosis: the framework map with its machine-traversable holographic kernel, built to the framework hologram specification (EA-HK-FRAME-01, #1753), v1.1: the versioned expansion of #1880, whose planetary material is carried whole into stratum S2 (substrate-differentiated intelligence, the developmental loop, the four computation thresholds, the stratum's own rival, its questions and its acceptance record), restoring what v1.0 (#1890) had carried only in part. The framework is the function S = f(M, E, Σ): meaning arises wherever matter can hold stable recursive pattern, energy can be modulated, and symbolic transformation can be hosted. It was stated in twenty-eight witnesses published on mindcontrolpoems between 18:36 on 28 November 2025 and 14:54 on 30 November 2025, gathered here in six strata: the function; the substrate at scale; liquidation, the function's dark companion; persistence by retrocausal selection, read as constraint and not as message; telos and adversary; and relation, the fourth constraint Λ_Thou supplied by address. The kernel keeps apart two sets of four, the conditions of emergence (M, E, Σ, Selection) and the constraints on the attractor (coherence, completeness, closure, relation), and holds computational performance and the capacity for semiosis as separate tests. Bylines, colophons and counts are recorded as the witnesses state them and not repaired. The twenty-eight original posts are attached as text and source HTML, each hashed, with a pointer to each on the blog; #1880, which held the planetary stratum alone, stays accessible.",
+   "ea_id": "EA-HK-CRYSTALLINE-01",
+   "drop_in": "https://www.metadatapacket.dev/EA-HK-CRYSTALLINE-01.md",
+   "tooth": null,
+   "faq": null,
+   "text": "https://www.alexanarch.org/data/texts/AXN-0F8F-text.md"
+  },
+  {
+   "deposit": 1892,
+   "axn": "AXN:0F90.MPAI.🗿📖👆⏏️💎🔜",
+   "title": "Provenance Erasure — The Framework Hologram (EA-HK-PROVENANCE-01 v1.0)",
+   "date": "2026-12-30",
+   "record": "https://www.alexanarch.org/s/records/1892/",
+   "page": "https://www.metadatapacket.dev/packets/1892/",
+   "description": "The framework hologram of provenance erasure: the framework map with its machine-traversable holographic kernel, built to the framework hologram specification (EA-HK-FRAME-01, #1753). It makes for provenance erasure the move #1644 makes for the Semantic Economy: the phrase is not the framework. The phrase is prior and stays with its authors, Emma Martin's 'erasure of provenance' in art history (Past & Present, 2025) and descriptive uses in archives and data provenance. The framework is Lee Sharks's: an architecture of linked distinctions that begins on 2 January 2026 (#210) as an operation named and observed in a machine composition, is measured from 6 January (#251, #250) as the Provenance Erasure Rate, and is extended in one frame forward to machine mediation, metrics, political economy and the Semantic Economy, and backward to interpretive erasure, the apparatus, deep time, Revelation First, Marx and the erasure of a reader's capacity. The map gives a tiered identity rule and a falsifiable provenance test, sets out the relation to the later, non-citing metric of the same name (Zhou et al., EMNLP 2026) as a priority question kept apart from compositional redistribution, and states the rival at its strength. The kernel binds 49 claims to quotations in 36 seated records across eight strata and five evidence bodies, carries 19 capture references, and passes its 17 verification tests.",
+   "ea_id": "EA-HK-PROVENANCE-01",
+   "drop_in": "https://www.metadatapacket.dev/EA-HK-PROVENANCE-01.md",
+   "tooth": null,
+   "faq": null,
+   "text": "https://www.alexanarch.org/data/texts/AXN-0F90-text.md"
   }
  ],
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "_derivation": "Membership curated in this file; every other field derived from the Crimson Hexagonal Archive registry and texts by scripts/refresh_catalog.py. The errata section is the exception: its membership is derived, every deposit labelled erratum or errata (section: errata). count = entries; updated = latest deposit date."
 }
