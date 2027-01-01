@@ -1,7 +1,7 @@
 {
  "name": "MPAI Catalog",
- "generated": "2026-12-31T00:47:44Z",
- "count": 118,
+ "generated": "2027-01-01T04:12:50Z",
+ "count": 119,
  "anchor_system": "AXN (content-derived); historical DOIs where they exist",
  "packets": [
   {
@@ -1739,8 +1739,22 @@
    "tooth": null,
    "faq": null,
    "text": "https://www.alexanarch.org/data/texts/AXN-0F90-text.md"
+  },
+  {
+   "deposit": 1896,
+   "axn": "AXN:0FCC.GOVERNANCE.🪞🎇🌻🎵👈↗️",
+   "title": "Provenance Erasure = Provenance Erasure: Meaning Feudalism at the Level of the Work Zhou et al. (2026) Should Have Done in the First Place (EA-SEM-FEUDALISM-05)",
+   "date": "2026-12-31",
+   "record": "https://www.alexanarch.org/s/records/1896/",
+   "page": "https://www.metadatapacket.dev/packets/1896/",
+   "description": "The fifth paper of the Meaning Feudalism series, at the delegation layer: a critique and an accounting of Zhou et al., \"Trust Cascade through Provenance Erasure\" (EMNLP 2026). Part I, This Is Not Provenance Erasure, reads the paper at three levels. The phenomenon is real: an injected instruction gains authority when one agent rewrites it for another. The measurement is reproducible: the attrition of brackets, capitals, counterfeit credentials and destinations. The designation is unwarranted. By the field's own standards (W3C PROV, the Data Provenance Initiative, Spotlighting, CaMeL, FIDES, argument-level provenance, the venue's own citation metrics) provenance is tracked origin and attribution. The one fact of provenance in their experiment, channel origin, is erased by construction and never measured, and their own defense table holds the one condition that declares it without checking the declaration. Run on its printed rules, their auditor flags a definition that carries its author, title, date and identifier, and passes the same definition stripped. It scores reporting and acting alike, and its proxy is not the lower bound claimed. The paper keeps the name of a concept made to see meaning taken from its makers (Emma Martin's colonial treasury; the archive's Provenance Erasure Rate, #716, May 2026, whose first field is Purpose) and sets it to guard the platform. Their own two-tier finding describes what was done to the concept: the provenance erasure of provenance erasure, at the atom of purpose. Part II, Provenance Erasure = Provenance Erasure, does the accounting they owed: four ledgers (lineage, epistemic, authorization, semantic-economic), runtime source-edge loss reported with coverage, eight fixtures executed on the published rules, a twelve-cell witness of non-identifiability, the three-factor experiment that would separate channel, source record and lexical cue, and the other books. Retain the source. Evaluate the claim. Authorize the action. Credit the labor.",
+   "ea_id": "EA-SEM-FEUDALISM-05",
+   "drop_in": "https://www.metadatapacket.dev/EA-SEM-FEUDALISM-05.md",
+   "tooth": null,
+   "faq": null,
+   "text": "https://www.alexanarch.org/data/texts/AXN-0FCC-text.md"
   }
  ],
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "_derivation": "Membership curated in this file; every other field derived from the Crimson Hexagonal Archive registry and texts by scripts/refresh_catalog.py. The errata section is the exception: its membership is derived, every deposit labelled erratum or errata (section: errata). count = entries; updated = latest deposit date."
 }
